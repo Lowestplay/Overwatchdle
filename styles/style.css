@@ -1,0 +1,573 @@
+:root {
+    --ow-orange: #f99e1a;
+    --ow-dark: #282c34;
+    --ow-grey: #405275;
+    --ow-blue: #00c3ff;
+    --ow-white: #f0edf2;
+    --text-shadow: 0.2em 0.2em 0em rgba(0,0,0,0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--ow-white);
+    background-color: #1a1a1a;
+    height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(30, 35, 40, 0.85), rgba(30, 35, 40, 0.9)), 
+                url('../images/Background.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    filter: blur(2px);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 60em;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 3em;
+    width: 100%;
+    position: relative;
+}
+
+.top-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    margin-bottom: 1em;
+    font-size: 1.2rem;
+    color: #bbb;
+}
+
+.logo {
+    font-family: 'Teko', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 0.1em 0.1em 0em #000;
+    margin: 0;
+    letter-spacing: 0.2em;
+}
+
+.logo .highlight {
+    color: var(--ow-orange);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-top: -0.5em;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* MENU PRINCIPAL */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    width: 100%;
+}
+
+.game-card {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(40, 44, 52, 0.9) 0%, rgba(64, 82, 117, 0.6) 100%);
+    border: 0.2em solid rgba(255, 255, 255, 0.1);
+    border-left: 0.6em solid var(--ow-orange); 
+    padding: 0.5em 2em;
+    text-decoration: none;
+    color: white;
+    transform: skewX(-10deg); 
+    transition: all 0.2s ease;
+    border-radius: 0.4em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Redresser le contenu à l'intérieur de la carte inclinée */
+.game-card > * {
+    transform: skewX(10deg);
+}
+
+.game-card:hover {
+    background: linear-gradient(90deg, rgba(249, 158, 26, 0.8) 0%, rgba(249, 158, 26, 0.2) 100%);
+    border-color: var(--ow-white);
+    transform: skewX(-10deg) scale(1.02);
+    box-shadow: 0 0 1.5em rgba(249, 158, 26, 0.5);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-right: 2em;
+    width: 5em;
+    text-align: center;
+    color: var(--ow-white);
+    text-shadow: 0 0 1em rgba(255,255,255,0.5);
+}
+
+.card-text h2 {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-bottom: -0.5em;
+    font-style: italic;
+}
+
+.card-text p {
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+/* Variantes de couleurs pour les bordures (optionnel, comme LoLdle) */
+.game-card.quote { border-left-color: var(--ow-blue); }
+.game-card.quote:hover { background: linear-gradient(90deg, rgba(0, 195, 255, 0.8) 0%, rgba(0, 195, 255, 0.2) 100%); box-shadow: 0 0 1.5em var(--ow-blue);}
+
+.game-card.ability { border-left-color: #ff0055; }
+.game-card.ability:hover { background: linear-gradient(90deg, rgba(255, 0, 85, 0.8) 0%, rgba(255, 0, 85, 0.2) 100%); box-shadow: 0 0 1.5em #ff0055;}
+
+.game-card.lore { border-left-color: #00ff15; }
+.game-card.lore:hover { background: linear-gradient(90deg, rgba(0, 255, 21, 0.8) 0%, rgba(0, 255, 21, 0.2) 100%); box-shadow: 0 0 1.5em #00ff15;}
+
+
+
+.cta-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 0.1em solid #444;
+    padding: 1.5em;
+    border-radius: 2em; /* Plus rond comme sur l'image */
+    margin-bottom: 2em;
+}
+
+.cta-box p {
+    color: var(--ow-blue);
+    font-weight: bold;
+    margin-bottom: 0.5em;
+}
+
+.other-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1em;
+}
+
+.mini-icon {
+    width: 3em;
+    height: 3em;
+    background: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mini-icon:hover {
+    background: var(--ow-orange);
+    color: black;
+}
+
+
+/* Responsive Mobile */
+@media (max-width: 48em) {
+    .logo { font-size: 4rem; }
+    .game-card { padding: 1em 1.5em; }
+    .card-text h2 { font-size: 1.5rem; }
+}
+
+
+
+/* --- CONTENEUR PRINCIPAL DU JEU --- */
+.game-container {
+    width: 90%;
+    max-width: 100em;
+    margin-top: 4em;
+    text-align: center;
+    padding-bottom: 5em;
+}
+
+h1 {
+    font-family: 'Teko', sans-serif;
+    font-size: 3rem;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 0.5em;
+    text-shadow: 0 0 1em rgba(249, 158, 26, 0.5);
+}
+
+/* --- ZONE D'INDICE (L'image, la citation, ou le texte) --- */
+.clue-box {
+    background: var(--ow-dark);
+    border: 0.1em solid #444;
+    padding: 2em;
+    border-radius: 0.8em;
+    margin-bottom: 3em;
+    min-height: 15em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 0.4em 1.5em rgba(0,0,0,0.5);
+}
+
+/* --- ZONE DE SAISIE (INPUT) --- */
+.input-area {
+    position: relative;
+    width: 100%;
+    max-width: 50em;
+    margin: 0 auto 4em auto;
+}
+
+/* Style de l'input façon Overwatch (biseauté) */
+.hero-input {
+    width: 100%;
+    padding: 1.5em 2em;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 0.2em solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.4em; 
+    outline: none;
+    transition: 0.3s;
+}
+
+.hero-input:focus {
+    border-color: var(--ow-orange);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 1.5em rgba(249, 158, 26, 0.3);
+}
+
+.input-btn {
+    position: absolute;
+    right: 0.5em;
+    top: 0.5em;
+    height: calc(100% - 1em);
+    background: var(--ow-orange);
+    border: none;
+    color: black;
+    font-weight: bold;
+    padding: 0 2em;
+    cursor: pointer;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* --- LISTE DES SUGGESTIONS (BACKEND) --- */
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--ow-darker);
+    border: 0.1em solid #444;
+    z-index: 10;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    display: none; /* A passer en block via JS */
+}
+
+.suggestions-list li {
+    padding: 1em;
+    border-bottom: 0.1em solid #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+.suggestions-list li:hover { background: var(--ow-orange); color: black; }
+.suggestions-list img { width: 30px; height: 30px; border-radius: 4px; }
+
+.classic-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+}
+
+.table-header, .guess-row {
+    display: grid;
+    grid-template-columns: 8em repeat(6, 1fr); /* 1 colonne image + 6 colonnes stats */
+    gap: 0.5em;
+}
+
+.table-header div {
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 0.2em solid #555;
+    padding-bottom: 0.5em;
+    font-size: 0.9rem;
+}
+
+.cell {
+    height: 6em;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.1em solid rgba(255,255,255,0.1);
+    font-weight: bold;
+    text-transform: uppercase;
+    animation: flipIn 0.5s ease;
+}
+
+/* Couleurs de résultat */
+.correct { background-color: var(--ow-green); border-color: #4dff4d; }
+.incorrect { background-color: var(--ow-red); border-color: #ff6666; }
+.partial { background-color: var(--ow-partial); border-color: #ffad33; }
+
+.cell.icon {
+    background-size: cover;
+    background-position: center;
+    border: 0.2em solid white;
+}
+
+/* Animation d'apparition */
+@keyframes flipIn {
+    from { transform: rotateX(90deg); opacity: 0; }
+    to { transform: rotateX(0); opacity: 1; }
+}
+
+
+.quote-text {
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--ow-blue);
+    margin-bottom: 2em;
+    font-family: 'Times New Roman', serif; /* Contraste avec le style futuriste */
+}
+
+.audio-hint.locked {
+    color: #777;
+    font-size: 0.9rem;
+    border: 0.1em dashed #555;
+    padding: 1em 2em;
+    border-radius: 2em;
+}
+
+
+.lore-container {
+    text-align: left;
+    border-left: 0.5em solid var(--ow-orange);
+    background: linear-gradient(90deg, #1f2229 0%, #15171c 100%);
+}
+
+.lore-header {
+    color: var(--ow-orange);
+    font-family: 'Teko', sans-serif;
+    letter-spacing: 0.2em;
+    margin-bottom: 1em;
+    border-bottom: 0.1em solid #444;
+}
+
+.lore-text {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Effet pour montrer qu'il y a plus de texte caché */
+.hidden-text {
+    filter: blur(0.5em);
+    opacity: 0.5;
+    user-select: none;
+}
+
+
+.ability-img img {
+    width: 10em;
+    height: 10em;
+    border: 0.3em solid white;
+    box-shadow: 0 0 2em var(--ow-blue);
+    border-radius: 1em;
+}
+
+.keys-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 1.5em;
+}
+
+.key-btn {
+    background: transparent;
+    border: 0.2em solid var(--ow-white);
+    color: white;
+    padding: 1em 2em;
+    font-family: 'Teko', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.key-btn:hover {
+    background: var(--ow-orange);
+    border-color: var(--ow-orange);
+    color: black;
+}
+
+
+.emoji-box {
+    flex-direction: row;
+    gap: 2em;
+}
+
+.emoji-slot {
+    font-size: 4rem;
+    background: rgba(255,255,255,0.05);
+    width: 2em;
+    height: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1em;
+}
+
+
+.skin-viewer {
+    padding: 0; 
+    height: 30em;
+    width: 30em;
+    margin: 0 auto 3em auto; 
+    overflow: hidden; /* Important pour masquer ce qui dépasse */
+    border: 0.4em solid var(--ow-orange);
+}
+
+.skin-image {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s ease;
+}
+
+.zoom-level-1 { background-size: 800%; } 
+.zoom-level-2 { background-size: 500%; }
+.zoom-level-3 { background-size: 200%; }
+.zoom-level-4 { background-size: cover; } 
+
+/* --- 1. LOGO CLIQUABLE --- */
+.logo-link {
+    text-decoration: none;
+    color: inherit; /* Garde la couleur blanche */
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.05); 
+    cursor: pointer;
+}
+
+/* --- 2. BARRE DE NAVIGATION DES JEUX --- */
+.game-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3em; 
+    margin: 1em 0 4em 0;
+    position: relative;
+    padding: 0em 0;
+}
+
+/* La ligne bleue qui passe derrière les cercles */
+.game-nav::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40em; 
+    height: 0.4em;
+    background: #004d66; 
+    z-index: 0;
+    border-radius: 0.2em;
+    box-shadow: 0 0 0.5em var(--ow-blue);
+}
+
+
+.nav-item {
+    position: relative;
+    width: 3em;
+    height: 3em;
+    background-color: #15171c; 
+    border: 0.3em solid #555; 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888;
+    text-decoration: none;
+    font-size: 1.2rem;
+    z-index: 1; /* Pour passer au-dessus de la ligne */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Effet rebond */
+}
+
+/* Au survol d'un item inactif */
+.nav-item:hover {
+    border-color: white;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 0 1em rgba(255,255,255,0.3);
+}
+
+/* --- ETAT ACTIF (La page actuelle) --- */
+.nav-item.active {
+    border-color: var(--ow-orange);
+    color: var(--ow-orange);
+    transform: scale(1.2); /* Plus gros */
+    background-color: #222;
+    box-shadow: 0 0 1.5em rgba(249, 158, 26, 0.6), inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* Petite flèche en dessous de l'item actif (optionnel, style Overwatch) */
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1em;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0.6em;
+    border-style: solid;
+    border-color: var(--ow-orange) transparent transparent transparent;
+}
+
+/* Responsive Mobile */
+@media (max-width: 60em) {
+    .game-nav { gap: 1.5em; }
+    .game-nav::before { width: 20em; }
+    .nav-item { width: 4em; height: 4em; font-size: 1rem; }
+}
